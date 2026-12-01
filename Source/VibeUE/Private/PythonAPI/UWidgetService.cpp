@@ -4665,7 +4665,7 @@ namespace
 		}
 
 		bool bOk = true;
-		for (const TPair<FString, TSharedPtr<FJsonValue>>& Pair : (*MapObj)->Values)
+		for (const auto& Pair : (*MapObj)->Values)
 		{
 			FString Text;
 			if (!JsonValueToPropertyString(Pair.Value, Text))
@@ -4675,7 +4675,7 @@ namespace
 				bOk = false;
 				continue;
 			}
-			OutValues.Emplace(Pair.Key, Text);
+			OutValues.Emplace(FString(*Pair.Key), Text);
 		}
 		return bOk;
 	}
